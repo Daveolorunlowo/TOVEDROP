@@ -33,23 +33,33 @@ export const authOptions: NextAuthOptions = {
 
         const cleanEmail = credentials.email.trim().toLowerCase()
 
-        const user = await prisma.user.findFirst({
-          where: {
-            email: {
-              equals: cleanEmail,
-              mode: 'insensitive'
+        let user
+        try {
+          user = await prisma.user.findFirst({
+            where: {
+              email: {
+                equals: cleanEmail,
+                mode: 'insensitive'
+              }
             }
-          }
-        })
+          })
+        } catch (dbErr: any) {
+          console.error("[NextAuth Authorize DB Error]:", dbErr)
+          throw new Error("DB_UNAVAILABLE")
+        }
 
-        if (!user || !user.password) {
-          throw new Error("Invalid credentials")
+        if (!user) {
+          throw new Error("USER_NOT_FOUND")
+        }
+
+        if (!user.password) {
+          throw new Error("REGISTERED_WITH_GOOGLE")
         }
 
         const isCorrectPassword = await bcrypt.compare(credentials.password, user.password)
 
         if (!isCorrectPassword) {
-          throw new Error("Invalid credentials")
+          throw new Error("WRONG_PASSWORD")
         }
 
         return {

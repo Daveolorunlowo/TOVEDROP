@@ -16,6 +16,11 @@ const prismaClientSingleton = () => {
     connectionString = connectionString.replace('sslmode=require', 'uselibpqcompat=true&sslmode=require')
   }
 
+  // Ensure adequate connection timeout for Neon serverless cold starts (wake from idle)
+  if (connectionString && !connectionString.includes('connect_timeout=')) {
+    connectionString += (connectionString.includes('?') ? '&' : '?') + 'connect_timeout=15'
+  }
+
   const adapter = new PrismaPg({ connectionString, ssl: { rejectUnauthorized: false } })
   return new PrismaClient({ adapter })
 }

@@ -128,7 +128,17 @@ function AuthForm() {
       } else {
         const res = await signIn('credentials', { email, password, redirect: false });
         if (res?.error) {
-          result = { ok: false, msg: 'Invalid email or password' };
+          let errorMsg = 'Invalid email or password';
+          if (res.error === 'REGISTERED_WITH_GOOGLE') {
+            errorMsg = 'This account was created using Google. Please click "Continue with Google" below.';
+          } else if (res.error === 'DB_UNAVAILABLE') {
+            errorMsg = 'Database is currently connecting or warming up. Please wait 5 seconds and click Log In again.';
+          } else if (res.error === 'USER_NOT_FOUND') {
+            errorMsg = 'No account found with this email. Please check your spelling or switch to Sign Up.';
+          } else if (res.error === 'WRONG_PASSWORD') {
+            errorMsg = 'Incorrect password. Please try again or use "Forgot password".';
+          }
+          result = { ok: false, msg: errorMsg };
         } else {
           if (intent === 'book') {
             result = { ok: true, url: '/book' };

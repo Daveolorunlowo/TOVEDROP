@@ -32,7 +32,15 @@ const nextConfig = {
   },
   turbopack: {},
   async redirects() {
-    return []
+    return [
+      { source: '/login', destination: '/auth', permanent: false },
+      { source: '/signin', destination: '/auth', permanent: false },
+      { source: '/signup', destination: '/auth?tab=signup', permanent: false },
+      { source: '/register', destination: '/auth?tab=signup', permanent: false },
+      { source: '/app', destination: '/dashboard', permanent: false },
+      { source: '/home', destination: '/', permanent: false },
+      { source: '/trips', destination: '/dashboard', permanent: false },
+    ]
   },
   async headers() {
     return [
