@@ -10,6 +10,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { useDropsBalance } from '@/hooks/useDropsBalance'
 import { useBookRideNavigation } from '@/hooks/useBookRideNavigation'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { TovedropLogo } from '@/components/shared/TovedropLogo'
 
 function initials(name?: string | null) {
   if (!name) return '?'
@@ -82,9 +83,8 @@ export function Navbar() {
           <div className="flex items-center justify-between h-[68px]">
 
             {/* Logo */}
-            <Link href="/" className="shrink-0 select-none" style={{ letterSpacing: '-0.025em' }} aria-label="TOVEDROP home">
-              <span className="text-foreground font-black" style={{ fontSize: '22px' }}>TOVE</span>
-              <span className="text-orange-brand font-black" style={{ fontSize: '25px' }}>DROP</span>
+            <Link href="/" className="shrink-0 select-none flex items-center" aria-label="TOVEDROP home">
+              <TovedropLogo iconSize={32} textClassName="text-[22px]" />
             </Link>
 
             {/* Desktop center links */}
@@ -185,9 +185,8 @@ export function Navbar() {
         )}
       >
         <div className="flex items-center justify-between px-6 pt-6 pb-5 border-b border-border shrink-0">
-          <Link href="/" onClick={() => setMobileOpen(false)} style={{ letterSpacing: '-0.025em' }}>
-            <span className="text-foreground font-black text-xl">TOVE</span>
-            <span className="text-orange-brand font-black" style={{ fontSize: '22px' }}>DROP</span>
+          <Link href="/" onClick={() => setMobileOpen(false)} aria-label="TOVEDROP home">
+            <TovedropLogo iconSize={28} textClassName="text-xl" />
           </Link>
           <div className="flex items-center gap-2">
             {!isHomePage && <ThemeToggle />}

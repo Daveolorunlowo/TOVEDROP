@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 
 import { WaveHeader } from '@/components/ui/wave-header';
 import { OrganicBlobBackground } from '@/components/ui/organic-blob-background';
+import { TovedropLogo } from '@/components/shared/TovedropLogo';
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 function DropCoin({ size = 16 }: { size?: number }) {
@@ -176,8 +177,13 @@ function AuthForm() {
             Back to home
           </Link>
         </div>
-        <Link href="/" className="text-3xl sm:text-4xl font-extrabold inline-block" style={{ letterSpacing: '-0.02em' }}>
-          <span className="text-white">TOVE</span><span className="text-white/90">DROP</span>
+        <Link href="/" className="inline-flex items-center justify-center">
+          <TovedropLogo
+            iconSize={38}
+            variant="on-brand"
+            textClassName="text-3xl sm:text-4xl font-extrabold"
+            iconClassName="shadow-lg ring-1 ring-white/25"
+          />
         </Link>
         <p className="mt-1 sm:mt-2 text-white/90 text-xs sm:text-sm font-medium">
           {tab === 'login' ? 'Welcome back to your campus ride platform' : 'Join the trusted student ride network'}

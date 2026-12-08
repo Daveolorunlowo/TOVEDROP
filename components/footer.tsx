@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Globe, Mail, ExternalLink, Link2 } from 'lucide-react'
 import { useBookRideNavigation } from '@/hooks/useBookRideNavigation'
 import { useSession } from 'next-auth/react'
+import { TovedropLogo } from '@/components/shared/TovedropLogo'
 
 const platformLinks = [
  { href: '/dashboard', label: 'Book a Ride', isBookRide: true },
@@ -43,11 +44,10 @@ export function Footer() {
  <div className="flex flex-col gap-4">
  <Link
  href="/"
- className="text-2xl font-extrabold tracking-tight"
- style={{ letterSpacing: '-0.02em' }}
+ className="inline-flex items-center"
+ aria-label="TOVEDROP home"
  >
- <span className="text-foreground">TOVE</span>
- <span className="text-orange-brand">DROP</span>
+ <TovedropLogo iconSize={34} textClassName="text-2xl font-extrabold" />
  </Link>
  <p className="text-sm text-foreground/50 leading-relaxed max-w-[13rem]">
  University-first ride connections. Safe, pre-scheduled, student-vetted.

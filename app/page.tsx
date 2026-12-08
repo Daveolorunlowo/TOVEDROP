@@ -288,7 +288,7 @@ function HeroSection() {
  {/* Vertical side label */}
  <div className="absolute left-6 top-1/2 -translate-y-1/2 hidden lg:flex flex-col items-center gap-2" aria-hidden="true">
  <div className="w-px h-16 bg-foreground/5" />
- <span className="text-foreground/20 font-semibold" style={{ fontSize: '9px', letterSpacing: '0.18em', writingMode: 'vertical-rl', textTransform: 'uppercase' }}>EST. 2024 · CAMPUS RIDES</span>
+ <span className="text-foreground/20 font-semibold" style={{ fontSize: '9px', letterSpacing: '0.18em', writingMode: 'vertical-rl', textTransform: 'uppercase' }}>EST. 2026 · CAMPUS RIDES</span>
  <div className="w-px h-16 bg-foreground/5" />
  </div>
 

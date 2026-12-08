@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { TovedropLogo } from '@/components/shared/TovedropLogo'
 
 // --- Web Audio API Sound Synthesizer ---
 class SoundEngine {
@@ -357,8 +358,8 @@ export default function AdGenerator() {
  transition={{ delay: 0.5, type: "spring" }}
  className="z-10 text-center"
  >
- <h1 className="text-6xl font-black text-foreground tracking-tighter mb-2 drop-shadow-2xl">
- TOVE<span className="text-orange-500">DROP</span>
+ <h1 className="mb-2 drop-shadow-2xl flex items-center justify-center">
+ <TovedropLogo iconSize={52} textClassName="text-6xl" />
  </h1>
  <p className="text-orange-300 font-medium tracking-widest uppercase text-sm mb-16">
  tovedrop.com

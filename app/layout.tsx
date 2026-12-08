@@ -37,7 +37,13 @@ export const metadata: Metadata = {
  telephone: false,
  },
  icons: {
- apple: '/apple-icon.png',
+   icon: [
+     { url: '/favicon.ico', sizes: 'any' },
+     { url: '/icon-light-32x32.png', type: 'image/png', sizes: '32x32' },
+     { url: '/icon-192x192.png', type: 'image/png', sizes: '192x192' },
+   ],
+   shortcut: '/favicon.ico',
+   apple: '/apple-icon.png',
  },
  openGraph: {
  title: 'TOVEDROP — Campus Rideshare',

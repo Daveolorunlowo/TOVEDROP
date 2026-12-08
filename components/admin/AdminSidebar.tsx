@@ -6,6 +6,7 @@ import { LayoutDashboard, Users, Car, DollarSign, FileText, ShieldAlert, Menu, X
 import { useState, useEffect } from 'react'
 import { cn } from '@/lib/utils'
 import { SignOutButton } from '@/components/sign-out-button'
+import { TovedropLogo } from '@/components/shared/TovedropLogo'
 
 const navItems = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard, href: '/admin' },
@@ -32,8 +33,8 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
     <>
       {/* Logo */}
       <div className="flex items-center justify-between px-5 py-5 border-b border-border">
-        <Link href="/admin" className="text-sm font-bold tracking-tight text-foreground">
-          TOVE<span className="text-primary">DROP</span>
+        <Link href="/admin" className="inline-flex items-center">
+          <TovedropLogo iconSize={26} textClassName="text-sm font-bold" />
         </Link>
         <button className="lg:hidden text-muted-foreground hover:text-foreground transition-colors" onClick={() => setSidebarOpen(false)}>
           <X className="w-4 h-4" />

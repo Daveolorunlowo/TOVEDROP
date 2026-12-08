@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { TovedropLogo } from '@/components/shared/TovedropLogo'
 
 export const metadata = {
   title: 'Legal & Policies - Tovedrop',
@@ -17,8 +18,8 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-card">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="font-black text-xl tracking-tighter">
-            TOVE<span className="text-[var(--orange-brand)]">DROP</span>
+          <Link href="/" className="inline-flex items-center">
+            <TovedropLogo iconSize={28} textClassName="text-xl" />
           </Link>
           <nav className="hidden md:flex gap-6">
             {links.map((link) => (

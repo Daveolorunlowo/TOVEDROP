@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Share, PlusSquare, ArrowRight, Check } from 'lucide-react'
+import { TovedropLogo } from '@/components/shared/TovedropLogo'
 
 export function InstallPrompt() {
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null)
@@ -160,10 +161,8 @@ export function InstallPrompt() {
             className="fixed bottom-4 sm:bottom-6 inset-x-4 sm:inset-x-auto sm:right-6 sm:w-[380px] z-[9999]"
           >
             <div className="bg-card/95 backdrop-blur-md border border-border shadow-xl rounded-2xl p-3 sm:p-3.5 flex items-center gap-3">
-              {/* App Monogram / Icon */}
-              <div className="w-10 h-10 rounded-xl bg-orange-brand/10 border border-orange-brand/20 flex items-center justify-center text-orange-brand font-black text-xs shrink-0 select-none">
-                TD
-              </div>
+              {/* App Icon */}
+              <TovedropLogo showText={false} iconSize={40} iconClassName="shadow-sm" />
 
               {/* Title & Description */}
               <div className="flex-1 min-w-0">
@@ -218,9 +217,7 @@ export function InstallPrompt() {
               {/* Header */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-orange-brand/10 border border-orange-brand/20 flex items-center justify-center text-orange-brand font-black text-xs">
-                    TD
-                  </div>
+                  <TovedropLogo showText={false} iconSize={32} iconClassName="shadow-sm" />
                   <div>
                     <h3 className="text-sm font-bold text-foreground">Add to Home Screen</h3>
                     <p className="text-[11px] text-muted-foreground">Quick 2-step setup</p>

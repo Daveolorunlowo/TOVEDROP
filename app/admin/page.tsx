@@ -20,6 +20,7 @@ import {
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Skeleton } from '@/components/shared/Skeleton'
 import { UserActivityModal } from '@/components/admin/UserActivityModal'
+import { TovedropLogo } from '@/components/shared/TovedropLogo'
 import { cn } from '@/lib/utils'
 
 // ─── Tovedrop Design Tokens ───
@@ -392,11 +393,8 @@ export default function AdminPage() {
           
           {/* Logo & Live Status Indicator */}
           <div className="flex items-center gap-3 shrink-0">
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center relative shadow-md"
-              style={{
-                background: 'linear-gradient(135deg, var(--orange-brand, #F97316) 0%, var(--orange-dark, #EA580C) 100%)',
-              }}>
-              <Zap className="w-5 h-5 text-white" />
+            <div className="relative shrink-0">
+              <TovedropLogo showText={false} iconSize={36} iconClassName="shadow-md" />
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-card animate-pulse" />
             </div>
             <div>

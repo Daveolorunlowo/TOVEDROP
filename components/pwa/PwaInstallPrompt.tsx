@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react'
 import { Download, X, Share, PlusSquare, Smartphone, Sparkles } from 'lucide-react'
+import { TovedropLogo } from '@/components/shared/TovedropLogo'
 
 export function PwaInstallPrompt() {
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null)
@@ -80,9 +81,7 @@ export function PwaInstallPrompt() {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[var(--orange-brand)] text-white flex items-center justify-center font-black text-lg shadow-md shrink-0">
-            T
-          </div>
+          <TovedropLogo showText={false} iconSize={44} iconClassName="shadow-md" />
           <div>
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] font-black uppercase tracking-wider text-[var(--orange-brand)]">

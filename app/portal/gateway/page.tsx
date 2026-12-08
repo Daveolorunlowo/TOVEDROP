@@ -6,6 +6,7 @@ import { signIn } from 'next-auth/react'
 import { Loader2, ShieldAlert, RotateCcw } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { PasswordInput } from '@/components/shared/PasswordInput'
+import { TovedropLogo } from '@/components/shared/TovedropLogo'
 
 type Step = 'credentials' | 'code'
 
@@ -153,6 +154,7 @@ export default function PortalGatewayPage() {
  >
  {/* Header */}
  <div className="mb-10 text-center">
+ <TovedropLogo showText={false} iconSize={44} className="mx-auto mb-3" />
  <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-muted-foreground mb-1">
  TOVEDROP
  </p>

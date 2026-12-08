@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import * as Tone from 'tone'
+import { TovedropLogo } from '@/components/shared/TovedropLogo'
 
 // --- Glitch Kinetic Text Helper ---
 const KineticText = ({ text, className = "", delay = 0, color = "text-foreground" }: { text: string, className?: string, delay?: number, color?: string }) => {
@@ -389,9 +390,9 @@ export default function MotionAd() {
  animate={{ scale: 1, rotate: 0, filter: "blur(0px)" }}
  exit={{ scale: 0.2, filter: "blur(30px)", opacity: 0 }}
  transition={{ type: "spring", damping: 12, stiffness: 150 }}
- className="w-24 h-24 bg-orange-600 rounded-2xl flex items-center justify-center shadow-[0_0_40px_rgba(234,88,12,0.4)] relative z-10"
+ className="w-24 h-24 rounded-2xl bg-white flex items-center justify-center shadow-[0_0_40px_rgba(234,88,12,0.4)] relative z-10 overflow-hidden"
  >
- <img src="/icon.svg" alt="Tovedrop Logo" className="w-12 h-12 brightness-0 invert drop-shadow-md" />
+ <img src="/logo.png" alt="Tovedrop Logo" className="w-full h-full object-contain drop-shadow-md" />
  </motion.div>
  )}
 
@@ -572,9 +573,8 @@ export default function MotionAd() {
  <motion.div key="s6" exit={{ opacity: 0 }} transition={{ duration: 0.8 }} className="absolute inset-0 bg-white flex flex-col items-center justify-center overflow-hidden">
  <div className="absolute inset-0 flex items-center justify-center">
  <motion.div initial={{ opacity: 0, scale: 0.5, filter: "blur(20px)" }} animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }} transition={{ delay: 0.2, type: "spring", damping: 15 }} className="text-center z-10">
- <div className="text-black text-7xl font-extrabold tracking-tight" style={{ letterSpacing: '-0.02em' }}>
- <span className="text-black">TOVE</span>
- <span className="text-orange-600">DROP</span>
+ <div className="flex items-center justify-center">
+ <TovedropLogo variant="light" iconSize={58} textClassName="text-7xl font-extrabold" />
  </div>
  </motion.div>
  </div>
@@ -596,8 +596,8 @@ export default function MotionAd() {
  {/* Radial glow background */}
  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(217,119,6,0.15)_0%,rgba(0,0,0,1)_70%)]" />
 
- <motion.div initial={{ scale: 0, rotateY: 180 }} animate={{ scale: 1, rotateY: 0 }} transition={{ type: "spring", damping: 15 }} className="w-20 h-20 rounded-[24px] bg-primary shadow-[0_0_40px_rgba(249,115,22,0.4),inset_0_2px_4px_rgba(255,255,255,0.3)] z-10 flex items-center justify-center">
- <img src="/icon.svg" alt="Tovedrop Logo" className="w-10 h-10 brightness-0 invert drop-shadow-md" />
+ <motion.div initial={{ scale: 0, rotateY: 180 }} animate={{ scale: 1, rotateY: 0 }} transition={{ type: "spring", damping: 15 }} className="w-20 h-20 rounded-[24px] bg-white shadow-[0_0_40px_rgba(249,115,22,0.4)] z-10 flex items-center justify-center overflow-hidden">
+ <img src="/logo.png" alt="Tovedrop Logo" className="w-full h-full object-contain drop-shadow-md" />
  </motion.div>
  
  <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-orange-500 font-sans font-bold text-xs tracking-[0.2em] uppercase z-10 drop-shadow-[0_0_10px_rgba(249,115,22,0.5)]">1 Drop = 1 Booking</motion.div>
